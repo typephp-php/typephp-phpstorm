@@ -1,0 +1,21 @@
+{
+  "name": "typephp-textmate",
+  "version": "0.1.0",
+  "contributes": {
+    "languages": [
+      {
+        "id": "tphp",
+        "aliases": ["TypePHP", "tphp"],
+        "extensions": [".tphp"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "tphp",
+        "scopeName": "text.html.tphp",
+        "path": "./syntaxes/tphp.tmLanguage.json"
+      }
+    ]
+  }
+}
