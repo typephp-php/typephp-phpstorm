@@ -1,4 +1,8 @@
 /.gradle/
-/build/
+/.intellijPlatform/
 /.idea/
 /.kotlin/
+/.vscode/
+/build/
+/out/
+*.hprof
