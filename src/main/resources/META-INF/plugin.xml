@@ -1,5 +1,5 @@
 <idea-plugin>
-    <id>dev.typephp.phpstorm</id>
+    <id>dev.typephp.lang</id>
     <name>TypePHP (.tphp)</name>
     <vendor url="https://github.com/typephp-php">Reymart Calicdan</vendor>
 

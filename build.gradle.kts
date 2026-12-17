@@ -30,7 +30,7 @@ intellijPlatform {
     instrumentCode = false
 
     pluginConfiguration {
-        id = "dev.typephp.phpstorm"
+        id = "dev.typephp.lang"
         name = "TypePHP (.tphp)"
         version = providers.gradleProperty("pluginVersion")
         description = """

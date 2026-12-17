@@ -7,7 +7,7 @@ import java.nio.file.Files
 
 internal class TypePhpTextMateBundleProvider : TextMateBundleProvider {
     override fun getBundles(): List<TextMateBundleProvider.PluginBundle> {
-        val plugin = PluginManagerCore.getPlugin(PluginId.getId("dev.typephp.phpstorm")) ?: return emptyList()
+        val plugin = PluginManagerCore.getPlugin(PluginId.getId("dev.typephp.lang")) ?: return emptyList()
         val bundleDir = plugin.pluginPath.resolve("textmate")
         if (!Files.isDirectory(bundleDir)) {
             return emptyList()
