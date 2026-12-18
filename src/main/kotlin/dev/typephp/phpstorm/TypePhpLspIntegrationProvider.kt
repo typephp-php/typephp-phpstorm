@@ -5,26 +5,26 @@ import com.intellij.execution.wsl.WSLCommandLineOptions
 import com.intellij.execution.wsl.WslPath
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.VirtualFile
-import com.intellij.platform.lsp.api.LspServerSupportProvider
-import com.intellij.platform.lsp.api.ProjectWideLspServerDescriptor
+import com.intellij.platform.lsp.api.LspIntegrationProvider
+import com.intellij.platform.lsp.api.ProjectWideLspClientDescriptor
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.Path
 
-internal class TypePhpLspServerSupportProvider : LspServerSupportProvider {
+internal class TypePhpLspIntegrationProvider : LspIntegrationProvider {
     override fun fileOpened(
         project: Project,
         file: VirtualFile,
-        serverStarter: LspServerSupportProvider.LspServerStarter,
+        clientStarter: LspIntegrationProvider.LspClientStarter,
     ) {
         if (file.extension.equals("tphp", ignoreCase = true)) {
-            serverStarter.ensureServerStarted(TypePhpLspServerDescriptor(project))
+            clientStarter.ensureClientStarted(TypePhpLspClientDescriptor(project))
         }
     }
 }
 
-private class TypePhpLspServerDescriptor(project: Project) :
-    ProjectWideLspServerDescriptor(project, "TypePHP") {
+private class TypePhpLspClientDescriptor(project: Project) :
+    ProjectWideLspClientDescriptor(project, "TypePHP") {
 
     override fun isSupportedFile(file: VirtualFile): Boolean =
         file.extension.equals("tphp", ignoreCase = true)

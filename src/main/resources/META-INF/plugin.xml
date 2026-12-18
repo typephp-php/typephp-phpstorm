@@ -1,15 +1,15 @@
 <idea-plugin>
     <id>dev.typephp.lang</id>
     <name>TypePHP (.tphp)</name>
-    <vendor url="https://github.com/typephp-php">Reymart Calicdan</vendor>
+    <vendor email="reymart.calicdan06@gmail.com" url="https://github.com/typephp-php/typephp-phpstorm">Reymart Calicdan</vendor>
 
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.modules.lsp</depends>
     <depends>org.jetbrains.plugins.textmate</depends>
 
     <extensions defaultExtensionNs="com.intellij">
-        <platform.lsp.serverSupportProvider
-            implementation="dev.typephp.phpstorm.TypePhpLspServerSupportProvider"/>
+        <platform.lsp.integrationProvider
+            implementation="dev.typephp.phpstorm.TypePhpLspIntegrationProvider"/>
         <textmate.bundleProvider
             implementation="dev.typephp.phpstorm.TypePhpTextMateBundleProvider"/>
         <iconProvider

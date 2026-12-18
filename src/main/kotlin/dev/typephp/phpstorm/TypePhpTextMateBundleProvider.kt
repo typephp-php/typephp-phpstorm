@@ -1,14 +1,16 @@
 package dev.typephp.phpstorm
 
-import com.intellij.ide.plugins.PluginManagerCore
-import com.intellij.openapi.extensions.PluginId
 import org.jetbrains.plugins.textmate.api.TextMateBundleProvider
 import java.nio.file.Files
+import java.nio.file.Path
 
 internal class TypePhpTextMateBundleProvider : TextMateBundleProvider {
     override fun getBundles(): List<TextMateBundleProvider.PluginBundle> {
-        val plugin = PluginManagerCore.getPlugin(PluginId.getId("dev.typephp.lang")) ?: return emptyList()
-        val bundleDir = plugin.pluginPath.resolve("textmate")
+        val location = TypePhpTextMateBundleProvider::class.java.protectionDomain?.codeSource?.location
+            ?: return emptyList()
+        val codePath = runCatching { Path.of(location.toURI()) }.getOrNull() ?: return emptyList()
+        val pluginRoot = if (Files.isRegularFile(codePath)) codePath.parent?.parent else codePath.parent
+        val bundleDir = pluginRoot?.resolve("textmate") ?: return emptyList()
         if (!Files.isDirectory(bundleDir)) {
             return emptyList()
         }
