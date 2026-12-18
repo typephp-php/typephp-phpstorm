@@ -14,5 +14,7 @@
             implementation="dev.typephp.phpstorm.TypePhpTextMateBundleProvider"/>
         <iconProvider
             implementation="dev.typephp.phpstorm.TypePhpIconProvider"/>
+        <enterHandlerDelegate
+            implementation="dev.typephp.phpstorm.TypePhpDocblockEnterHandler"/>
     </extensions>
 </idea-plugin>
