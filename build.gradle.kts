@@ -45,14 +45,14 @@ intellijPlatform {
             </ul>
             <h3>Requirements</h3>
             <ul>
-              <li>PHP 8.2+</li>
+              <li>PHP 8.3+</li>
               <li><code>typephp/lang</code> installed via Composer (<code>composer require typephp/lang</code>) or global <code>tphp</code></li>
             </ul>
         """.trimIndent()
         changeNotes = """
             <ul>
-              <li>Migrated to the IntelliJ Platform 2026.1.4+ <code>LspIntegrationProvider</code> / <code>ProjectWideLspClientDescriptor</code> API.</li>
-              <li>Removed internal <code>PluginManagerCore.getPlugin</code> usage for full 2026.2+ / 2026.3+ compatibility.</li>
+              <li>Launch Composer-installed <code>tphp lsp</code> via <code>php -r</code> to avoid locking <code>vendor/bin/tphp</code> on Windows during <code>composer update</code>.</li>
+              <li>Updated minimum PHP requirement in documentation to PHP 8.3+.</li>
             </ul>
         """.trimIndent()
 

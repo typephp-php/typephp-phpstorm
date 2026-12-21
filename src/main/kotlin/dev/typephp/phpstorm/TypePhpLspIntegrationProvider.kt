@@ -11,6 +11,9 @@ import java.io.File
 import java.nio.file.Files
 import java.nio.file.Path
 
+private const val LSP_BOOTSTRAP_CODE =
+    "require \$argv[1]; exit(\\TypePHP\\Lang\\Internal\\Cli\\CommandRunner::run(array_slice(\$argv, 2)));"
+
 internal class TypePhpLspIntegrationProvider : LspIntegrationProvider {
     override fun fileOpened(
         project: Project,
@@ -58,22 +61,39 @@ private class TypePhpLspClientDescriptor(project: Project) :
             }
         }
 
-        val localCandidates = buildList {
-            if (basePath != null) {
-                add(Path.of(basePath, "bin", "tphp"))
-                add(Path.of(basePath, "vendor", "bin", "tphp"))
-            }
-            val home = System.getProperty("user.home")
-            if (!home.isNullOrBlank()) {
-                add(Path.of(home, ".local", "bin", "tphp"))
-            }
+        val localBin = basePath?.let { Path.of(it, "bin", "tphp") }
+        val vendorAutoload = basePath?.let { Path.of(it, "vendor", "autoload.php") }
+        val vendorRunner = basePath?.let {
+            Path.of(it, "vendor", "typephp", "lang", "src", "Internal", "Cli", "CommandRunner.php")
         }
+        val vendorBin = basePath?.let { Path.of(it, "vendor", "bin", "tphp") }
+        val homeShim = System.getProperty("user.home")
+            ?.takeIf { it.isNotBlank() }
+            ?.let { Path.of(it, ".local", "bin", "tphp") }
 
-        val script = localCandidates.firstOrNull { Files.isRegularFile(it) }
-        val cmd = if (script != null) {
-            GeneralCommandLine("php", script.toString(), "lsp")
-        } else {
-            GeneralCommandLine("tphp", "lsp")
+        val cmd = when {
+            localBin != null && Files.isRegularFile(localBin) ->
+                GeneralCommandLine("php", localBin.toString(), "lsp")
+
+            vendorAutoload != null && vendorRunner != null &&
+                Files.isRegularFile(vendorAutoload) && Files.isRegularFile(vendorRunner) ->
+                GeneralCommandLine(
+                    "php",
+                    "-r",
+                    LSP_BOOTSTRAP_CODE,
+                    "--",
+                    vendorAutoload.toString(),
+                    "lsp",
+                )
+
+            vendorBin != null && Files.isRegularFile(vendorBin) ->
+                GeneralCommandLine("php", vendorBin.toString(), "lsp")
+
+            homeShim != null && Files.isRegularFile(homeShim) ->
+                GeneralCommandLine("php", homeShim.toString(), "lsp")
+
+            else ->
+                GeneralCommandLine("tphp", "lsp")
         }
 
         if (basePath != null && Files.isDirectory(Path.of(basePath))) {
