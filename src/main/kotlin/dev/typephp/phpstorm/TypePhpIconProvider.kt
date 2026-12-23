@@ -16,6 +16,6 @@ internal class TypePhpIconProvider : IconProvider() {
     }
 
     companion object {
-        private val TPHP_ICON: Icon = IconLoader.getIcon("/icons/tphp.svg", TypePhpIconProvider::class.java)
+        internal val TPHP_ICON: Icon = IconLoader.getIcon("/icons/tphp.svg", TypePhpIconProvider::class.java)
     }
 }

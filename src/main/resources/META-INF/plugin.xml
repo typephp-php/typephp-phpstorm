@@ -16,5 +16,10 @@
             implementation="dev.typephp.phpstorm.TypePhpIconProvider"/>
         <enterHandlerDelegate
             implementation="dev.typephp.phpstorm.TypePhpDocblockEnterHandler"/>
+        <projectConfigurable
+            parentId="tools"
+            instance="dev.typephp.phpstorm.TypePhpSettingsConfigurable"
+            id="dev.typephp.phpstorm.settings"
+            displayName="TypePHP (.tphp)"/>
     </extensions>
 </idea-plugin>
