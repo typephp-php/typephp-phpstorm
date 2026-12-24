@@ -1,7 +1,6 @@
 package dev.typephp.phpstorm
 
 import com.intellij.execution.configurations.GeneralCommandLine
-import com.intellij.execution.configurations.PathEnvironmentVariableUtil
 import com.intellij.execution.wsl.WSLCommandLineOptions
 import com.intellij.execution.wsl.WslPath
 import com.intellij.openapi.project.Project
@@ -186,9 +185,9 @@ private class TypePhpLspClientDescriptor(project: Project) :
             return configured
         }
 
-        val onPath = PathEnvironmentVariableUtil.findInPath(if (SystemInfo.isWindows) "php.exe" else "php")
-        if (onPath != null && onPath.isFile) {
-            return onPath.absolutePath
+        val onPath = findExecutableInPath(if (SystemInfo.isWindows) "php.exe" else "php")
+        if (onPath != null) {
+            return onPath
         }
 
         val home = System.getProperty("user.home")?.takeIf { it.isNotBlank() }
@@ -217,6 +216,30 @@ private class TypePhpLspClientDescriptor(project: Project) :
         }
 
         return candidates.firstOrNull { Files.isRegularFile(it) }?.toString() ?: "php"
+    }
+
+    private fun findExecutableInPath(binaryName: String): String? {
+        val pathEnv = System.getenv("PATH")?.takeIf { it.isNotBlank() } ?: return null
+        val names = if (SystemInfo.isWindows) {
+            listOf(binaryName, "php.bat", "php.cmd")
+        } else {
+            listOf(binaryName)
+        }
+
+        for (rawDir in pathEnv.split(File.pathSeparator)) {
+            val trimmed = rawDir.trim()
+            if (trimmed.isEmpty()) {
+                continue
+            }
+            for (name in names) {
+                val candidate = runCatching { Path.of(trimmed, name) }.getOrNull() ?: continue
+                if (Files.isRegularFile(candidate) && (SystemInfo.isWindows || Files.isExecutable(candidate))) {
+                    return candidate.toString()
+                }
+            }
+        }
+
+        return null
     }
 
     private fun globalShimCandidates(): List<Path> = buildList {
